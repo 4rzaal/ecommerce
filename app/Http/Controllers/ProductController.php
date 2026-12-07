@@ -2,15 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Category;
+use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // READ: Menampilkan semua produk
     public function index()
     {
         $products = Product::with('category')->get();
@@ -18,20 +16,15 @@ class ProductController extends Controller
         return view('products.index', compact('products'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    // CREATE: Menampilkan form tambah produk
     public function create()
     {
         $categories = Category::all();
 
-        return view('products.create',
-            compact('categories'));
+        return view('products.create', compact('categories'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    // STORE: Menyimpan produk baru
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -47,33 +40,24 @@ class ProductController extends Controller
             ->with('success', 'Produk berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
+    // SHOW: Menampilkan detail produk
     public function show(string $id)
     {
-        $product = Product::with('category')
-            ->findOrFail($id);
+        $product = Product::with('category')->findOrFail($id);
 
-        return view('products.show',
-            compact('product'));
+        return view('products.show', compact('product'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+    // EDIT: Menampilkan form edit produk
     public function edit(string $id)
     {
         $product = Product::findOrFail($id);
         $categories = Category::all();
 
-        return view('products.edit',
-            compact('product', 'categories'));
+        return view('products.edit', compact('product', 'categories'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+    // UPDATE: Memperbarui produk
     public function update(Request $request, string $id)
     {
         $validated = $request->validate([
@@ -90,9 +74,7 @@ class ProductController extends Controller
             ->with('success', 'Produk berhasil diperbarui.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    // DELETE: Menghapus produk
     public function destroy(string $id)
     {
         $product = Product::findOrFail($id);

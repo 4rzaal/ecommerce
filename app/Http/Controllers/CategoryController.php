@@ -3,14 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
-
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // READ: Menampilkan semua kategori
     public function index()
     {
         $categories = Category::all();
@@ -18,21 +15,17 @@ class CategoryController extends Controller
         return view('categories.index', compact('categories'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    // CREATE: Form tambah kategori
     public function create()
     {
         return view('categories.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    // STORE: Menyimpan kategori baru
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|max:255'
+            'name' => 'required|max:255',
         ]);
 
         Category::create($validated);
@@ -41,35 +34,27 @@ class CategoryController extends Controller
             ->with('success', 'Kategori berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
+    // READ: Menampilkan detail kategori
     public function show(string $id)
     {
         $category = Category::findOrFail($id);
 
-        return view('categories.show',
-            compact('category'));
+        return view('categories.show', compact('category'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+    // EDIT: Form edit kategori
     public function edit(string $id)
     {
         $category = Category::findOrFail($id);
 
-        return view('categories.edit',
-            compact('category'));
+        return view('categories.edit', compact('category'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+    // UPDATE: Memperbarui kategori
     public function update(Request $request, string $id)
     {
         $validated = $request->validate([
-            'name' => 'required|max:255'
+            'name' => 'required|max:255',
         ]);
 
         $category = Category::findOrFail($id);
@@ -79,9 +64,7 @@ class CategoryController extends Controller
             ->with('success', 'Kategori berhasil diperbarui.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    // DELETE: Menghapus kategori
     public function destroy(string $id)
     {
         $category = Category::findOrFail($id);
